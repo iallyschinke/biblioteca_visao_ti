@@ -1,0 +1,87 @@
+VISÃO TI BIBLIOTECA DIGITAL
+===========================
+
+ARQUIVOS:
+- index.html
+- style.css
+- script.js
+- books/
+  - duna.pdf
+  - game-of-thrones.pdf
+  - o-cacador-de-androides.pdf
+
+COMO ABRIR NO VS CODE:
+1. Extraia o arquivo ZIP.
+2. Abra a pasta "biblioteca_visao_ti" no VS Code.
+3. Recomendado: instale a extensão "Live Server".
+4. Clique com o botão direito em index.html.
+5. Escolha "Open with Live Server".
+
+FUNCIONAMENTO:
+- Duna: tema desértico / Arrakis.
+- Game of Thrones: tema frio / inverno.
+- O Caçador de Andróides: tema futurista / neon.
+- Ao clicar em um livro, o PDF é carregado no leitor da página.
+- "Nova aba" abre o PDF diretamente em outra aba.
+- O campo de busca filtra a lista de livros.
+- O botão de expansão aumenta o leitor PDF.
+
+OBSERVAÇÃO:
+O leitor usa o visualizador PDF nativo do navegador. Chrome, Edge e Firefox
+normalmente exibem os PDFs diretamente quando o site é servido pelo Live Server.
+
+
+ALTERAÇÃO DE NAVEGAÇÃO:
+- Os três livros agora ficam dentro da pasta recolhível 'Livros de Ficção'.
+- Clique na pasta para mostrar ou ocultar os livros.
+
+
+ALTERAÇÃO PDF:
+- Os botões nativos de Google Drive, download, impressão e menu de 3 pontos foram ocultados na área do leitor.
+
+
+MODO SOMENTE VISUALIZAÇÃO:
+- Removida a faixa preta usada para cobrir os controles do PDF.
+- Removido o botão 'Abrir livro em nova aba'.
+- Removido o acesso de nova aba pela interface.
+- O PDF continua sendo exibido dentro do leitor da página.
+
+
+EDITOR DE CORES:
+- Adicionado seletor visual no topo central.
+- Cor 1: destaques principais, seleções e elementos fortes.
+- Cor 2: gradientes, barras e contraste.
+- Cor 3: fundos suaves, hovers e áreas secundárias.
+- Cor 4: painéis e superfícies principais.
+- As quatro cores são combinadas simultaneamente no layout.
+- O botão ↺ restaura as cores originais do tema do livro.
+- As cores escolhidas ficam salvas no navegador via localStorage.
+
+
+CORREÇÃO DO EDITOR DE CORES:
+- Corrigido erro de JavaScript que impedia o editor de iniciar.
+- Ao escolher uma cor, a página muda imediatamente para pré-visualização.
+- O botão "Salvar" aplica e grava as quatro cores no navegador.
+- O botão ↺ restaura corretamente as cores originais do tema atual.
+- Cor 1, Cor 2, Cor 3 e Cor 4 agora alteram áreas visíveis diferentes do site.
+
+
+NOVO LEITOR EM CANVAS:
+- O iframe do PDF foi removido.
+- Os PDFs agora são renderizados página a página em um canvas usando PDF.js.
+- Não existe botão de download, salvar ou imprimir no leitor.
+- Clique com o botão direito é bloqueado na interface.
+- Ctrl+S, Ctrl+P, Ctrl+U, F12 e alguns atalhos de DevTools são bloqueados na interface.
+- Há apenas navegação de página anterior/próxima, recarregar e tela cheia.
+- PDF.js é carregado por CDN, então a primeira execução precisa de internet.
+- Rode pelo Live Server no VS Code.
+
+
+ROLAGEM CONTÍNUA:
+- Removidos os botões de página anterior/próxima.
+- O livro inteiro agora fica em um único fluxo vertical.
+- Use a roda do mouse, touchpad ou barra de rolagem para ler.
+- As páginas são carregadas automaticamente conforme o usuário se aproxima delas.
+- Foi usado carregamento sob demanda para livros grandes não travarem o navegador.
+- O indicador de página continua atualizando automaticamente durante a rolagem.
+- As proteções de clique direito e atalhos continuam ativas.

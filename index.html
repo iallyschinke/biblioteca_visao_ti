@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visão TI Biblioteca Digital</title>
+  <link rel="stylesheet" href="style.css?v=scroll-infinito-2">
+</head>
+<body class="theme-home">
+  <div class="app">
+    <header class="titlebar">
+      <div class="logo" aria-hidden="true"></div>
+      <div class="title">Visão TI Biblioteca Digital <small>V1.0</small></div>
+
+      <div class="window-actions">
+        <span title="Biblioteca">♧</span>
+        <span title="Informações">ⓘ</span>
+        <span title="Ajuda">?</span>
+        <span>—</span>
+        <span>□</span>
+        <span>×</span>
+      </div>
+    </header>
+
+    <nav class="menu">
+      <button class="menu-item" data-action="home">Arquivo(A)</button>
+      <button class="menu-item">Biblioteca(B)</button>
+      <button class="menu-item">Ferramentas(F)</button>
+      <button class="menu-item">Visualização(V)</button>
+      <button class="menu-item">Configuração(C)</button>
+      <button class="menu-item">Ajuda(A)</button>
+    </nav>
+
+    <div class="workspace">
+      <aside class="modules">
+        <button class="module active" data-module="biblioteca">
+          <div class="icon">▷</div>
+          <span>Biblioteca</span>
+        </button>
+
+        <button class="module" data-module="ficcao">
+          <div class="icon">▯</div>
+          <span>Ficção</span>
+        </button>
+
+        <button class="module" data-module="favoritos">
+          <div class="icon">☆</div>
+          <span>Favoritos</span>
+        </button>
+
+        <button class="module" data-module="recentes">
+          <div class="icon">▤</div>
+          <span>Recentes</span>
+        </button>
+
+        <button class="module custom" data-module="personalizado">
+          <div class="icon">⚒</div>
+          <span>Personalizado...</span>
+        </button>
+      </aside>
+
+      <aside class="tree">
+        <div class="tree-title">Acervo local</div>
+
+        <div class="tree-row section">
+          <span class="recent">▸</span>
+          Aberto recentemente
+        </div>
+
+        <button class="tree-row folder-row" id="fictionFolder" aria-expanded="false">
+          <span class="folder-arrow">▸</span>
+          <span class="folder-icon">■</span>
+          <strong>Livros de Ficção</strong>
+        </button>
+
+        <div class="folder-children" id="fictionBooks">
+          <button class="tree-row book-row selected" data-book="duna">
+            <span class="book-icon">▤</span>
+            Duna
+          </button>
+
+          <button class="tree-row book-row" data-book="got">
+            <span class="book-icon">▤</span>
+            Game of Thrones
+          </button>
+
+          <button class="tree-row book-row" data-book="androides">
+            <span class="book-icon">▤</span>
+            O Caçador de Andróides
+          </button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <div class="toolbar">
+          <button class="member" id="homeButton">Centro da Biblioteca</button>
+
+          <div class="color-editor" id="colorEditor">
+            <div class="color-editor-title">
+              <span>🎨 Personalizar visual</span>
+              <div class="color-editor-actions">
+                <button class="save-colors" id="saveColors" title="Salvar e aplicar as cores">Salvar</button>
+                <button class="reset-colors" id="resetColors" title="Restaurar cores do tema">↺</button>
+              </div>
+            </div>
+
+            <div class="color-slots">
+              <label class="color-slot">
+                <span>Cor 1</span>
+                <input type="color" id="color1" value="#cf7f28">
+              </label>
+
+              <label class="color-slot">
+                <span>Cor 2</span>
+                <input type="color" id="color2" value="#8b4b17">
+              </label>
+
+              <label class="color-slot">
+                <span>Cor 3</span>
+                <input type="color" id="color3" value="#f1d2a1">
+              </label>
+
+              <label class="color-slot">
+                <span>Cor 4</span>
+                <input type="color" id="color4" value="#fff6e4">
+              </label>
+            </div>
+          </div>
+
+          <div class="toolbar-spacer"></div>
+
+          <div class="search-wrap">
+            <span>⌕</span>
+            <input class="search" id="search" placeholder="Pesquisar livro...">
+          </div>
+        </div>
+
+        <section class="hero">
+          <div class="hero-heading">
+            <div>
+              <h1 id="pageTitle">BIBLIOTECA DIGITAL</h1>
+              <p id="pageSubtitle">Escolha um livro no painel lateral para começar a leitura.</p>
+            </div>
+            <div class="theme-badge" id="themeBadge">ACERVO LOCAL</div>
+          </div>
+
+          <div class="content-layout">
+            <section class="book-panel">
+              <div class="book-cover" id="bookCover">
+                <div class="cover-glow"></div>
+                <div class="cover-symbol" id="coverSymbol">LIB</div>
+                <span id="coverLabel">BIBLIOTECA</span>
+              </div>
+
+              <div class="book-info">
+                <span class="eyebrow" id="bookEyebrow">LIVRO SELECIONADO</span>
+                <h2 id="bookTitle">Duna</h2>
+                <p id="bookAuthor">Frank Herbert</p>
+
+                <div class="info-grid">
+                  <div>
+                    <small>Arquivo</small>
+                    <strong id="bookFile">duna.pdf</strong>
+                  </div>
+                  <div>
+                    <small>Status</small>
+                    <strong>Disponível</strong>
+                  </div>
+                </div>
+
+                <div class="actions">
+                  <button class="primary" id="readButton">▶ Ler PDF</button>
+                </div>
+
+                <p class="tip">
+                  O visual da interface muda automaticamente conforme o livro selecionado.
+                </p>
+              </div>
+            </section>
+
+            <section class="reader-panel">
+              <div class="reader-head">
+                <div>
+                  <strong id="readerTitle">Leitor PDF</strong>
+                  <span id="readerStatus">Duna selecionado</span>
+                </div>
+
+                <div class="reader-actions">
+                  <button id="reloadPdf" title="Recarregar PDF">↻</button>
+                  <button id="fullscreenReader" title="Expandir leitor">⛶</button>
+                </div>
+              </div>
+
+              <div class="reader-placeholder" id="readerPlaceholder">
+                <div class="placeholder-icon">PDF</div>
+                <h3>Livro pronto para leitura</h3>
+                <p>Clique em <b>Ler PDF</b> ou diretamente no nome do livro.</p>
+              </div>
+<div class="canvas-reader" id="canvasReader">
+                <div class="scroll-page-indicator" id="pageIndicator">Página 1 / 1</div>
+                <div class="canvas-stage" id="canvasStage">
+                  <div class="pdf-pages" id="pdfPages"></div>
+                  <div class="pdf-loading" id="pdfLoading">Preparando livro...</div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="status">
+    <span class="status-dot"></span>
+    Sistema local • Biblioteca demonstrativa
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="script.js?v=scroll-infinito-2"></script>
+</body>
+</html>

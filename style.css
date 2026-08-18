@@ -1,0 +1,1614 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --accent: #1267ea;
+  --accent-2: #0758ce;
+  --accent-soft: #dbeafe;
+  --bg: #f4f7fb;
+  --surface: rgba(255, 255, 255, 0.94);
+  --surface-strong: #ffffff;
+  --panel: #ffffff;
+  --line: #d8dee8;
+  --text: #1c2430;
+  --muted: #687386;
+  --sidebar: rgba(255, 255, 255, 0.93);
+  --visual-1: #2468e8;
+  --visual-2: #8ab6ff;
+  --visual-3: #dcecff;
+  --titlebar-1: #2877ed;
+  --titlebar-2: #155fd5;
+  --shadow: 0 10px 28px rgba(22, 36, 62, 0.08);
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  overflow: hidden;
+  transition: background 0.45s ease, color 0.45s ease;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.app {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+}
+
+/* ========== THEME: HOME ========== */
+body.theme-home {
+  --accent: #1267ea;
+  --accent-2: #0758ce;
+  --accent-soft: #dbeafe;
+  --bg: #eef3f9;
+  --surface: rgba(255, 255, 255, 0.95);
+  --surface-strong: #ffffff;
+  --panel: #ffffff;
+  --line: #d8dee8;
+  --text: #1c2430;
+  --muted: #687386;
+  --sidebar: rgba(255, 255, 255, 0.95);
+  --visual-1: #1b65e5;
+  --visual-2: #77aaf9;
+  --visual-3: #dbe9ff;
+  --titlebar-1: #2f77e9;
+  --titlebar-2: #1f62d0;
+}
+
+/* ========== THEME: DUNA / DESERTO ========== */
+body.theme-duna {
+  --accent: #cf7f28;
+  --accent-2: #8b4b17;
+  --accent-soft: #f1d2a1;
+  --bg: #d7a15d;
+  --surface: rgba(252, 239, 213, 0.94);
+  --surface-strong: #fff6e4;
+  --panel: rgba(255, 248, 230, 0.93);
+  --line: rgba(91, 52, 22, 0.25);
+  --text: #342317;
+  --muted: #72563f;
+  --sidebar: rgba(250, 236, 205, 0.94);
+  --visual-1: #8a4817;
+  --visual-2: #d88a30;
+  --visual-3: #f1d39d;
+  --titlebar-1: #9b501a;
+  --titlebar-2: #5e2e12;
+}
+
+body.theme-duna::before {
+  inset: 104px 0 0 0;
+  opacity: 1;
+  background:
+    radial-gradient(circle at 20% 50%, rgba(255,255,255,.18) 0 2px, transparent 3px),
+    radial-gradient(circle at 65% 55%, rgba(255,255,255,.12) 0 1px, transparent 2px),
+    linear-gradient(170deg, transparent 0 52%, rgba(113,55,17,.22) 53% 63%, transparent 64%),
+    linear-gradient(190deg, transparent 0 61%, rgba(255,227,174,.35) 62% 68%, transparent 69%);
+  background-size: 80px 80px, 55px 55px, 100% 100%, 100% 100%;
+}
+
+body.theme-duna::after {
+  width: 480px;
+  height: 480px;
+  right: -120px;
+  top: 140px;
+  border-radius: 50%;
+  opacity: .42;
+  background: radial-gradient(circle, rgba(255,222,150,.95), rgba(255,196,91,.35) 44%, transparent 70%);
+  filter: blur(6px);
+}
+
+/* ========== THEME: GAME OF THRONES / GELO ========== */
+body.theme-got {
+  --accent: #2d6c91;
+  --accent-2: #173f59;
+  --accent-soft: #d9edf7;
+  --bg: #c9d8e0;
+  --surface: rgba(243, 249, 252, 0.94);
+  --surface-strong: #f9fcfe;
+  --panel: rgba(248, 252, 254, 0.94);
+  --line: rgba(36, 72, 95, 0.23);
+  --text: #152934;
+  --muted: #526b78;
+  --sidebar: rgba(237, 246, 250, 0.95);
+  --visual-1: #15374d;
+  --visual-2: #5d90ad;
+  --visual-3: #d6e9f2;
+  --titlebar-1: #214b65;
+  --titlebar-2: #102e40;
+}
+
+body.theme-got::before {
+  inset: 104px 0 0 0;
+  opacity: 1;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(255,255,255,.9) 0 1px, transparent 2px),
+    radial-gradient(circle at 48% 18%, rgba(255,255,255,.75) 0 1px, transparent 2px),
+    radial-gradient(circle at 80% 14%, rgba(255,255,255,.9) 0 1.5px, transparent 2.5px),
+    linear-gradient(180deg, rgba(217,239,249,.6), rgba(127,157,174,.24));
+  background-size: 30px 36px, 44px 52px, 64px 70px, 100% 100%;
+}
+
+body.theme-got::after {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 38%;
+  opacity: .65;
+  background:
+    linear-gradient(165deg, transparent 0 45%, rgba(255,255,255,.58) 46% 60%, transparent 61%),
+    linear-gradient(195deg, transparent 0 42%, rgba(180,207,219,.58) 43% 62%, transparent 63%);
+}
+
+/* ========== THEME: ANDRÓIDES / FUTURISTA ========== */
+body.theme-androides {
+  --accent: #00d5d8;
+  --accent-2: #7354ff;
+  --accent-soft: #102c3a;
+  --bg: #07131c;
+  --surface: rgba(8, 23, 33, 0.94);
+  --surface-strong: #0b1923;
+  --panel: rgba(11, 28, 39, 0.95);
+  --line: rgba(60, 210, 221, 0.24);
+  --text: #e7fbff;
+  --muted: #86a8b7;
+  --sidebar: rgba(7, 20, 29, 0.96);
+  --visual-1: #00e5d8;
+  --visual-2: #8d5cff;
+  --visual-3: #0e2633;
+  --titlebar-1: #151c42;
+  --titlebar-2: #07121d;
+}
+
+body.theme-androides::before {
+  inset: 104px 0 0 0;
+  opacity: 1;
+  background:
+    linear-gradient(rgba(0, 213, 216, .06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 91, 255, .06) 1px, transparent 1px),
+    radial-gradient(circle at 82% 22%, rgba(130, 69, 255, .22), transparent 26%),
+    radial-gradient(circle at 20% 70%, rgba(0, 221, 208, .12), transparent 35%);
+  background-size: 32px 32px, 32px 32px, 100% 100%, 100% 100%;
+}
+
+body.theme-androides::after {
+  width: 560px;
+  height: 2px;
+  left: 40%;
+  top: 46%;
+  opacity: .8;
+  background: linear-gradient(90deg, transparent, #00e6dc, #a66dff, transparent);
+  box-shadow: 0 0 24px #00d5d8;
+  transform: rotate(-20deg);
+}
+
+/* ========== TOP BAR ========== */
+.titlebar {
+  height: 58px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px;
+  background: linear-gradient(110deg, var(--titlebar-1), var(--titlebar-2));
+  color: white;
+  box-shadow: 0 2px 10px rgba(0,0,0,.08);
+  transition: background .45s ease;
+}
+
+.logo {
+  width: 28px;
+  height: 28px;
+  position: relative;
+}
+
+.logo::before,
+.logo::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  background: #fff;
+  border-radius: 4px;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.logo::before {
+  width: 25px;
+  height: 7px;
+}
+
+.logo::after {
+  width: 7px;
+  height: 25px;
+}
+
+.title {
+  font-size: 20px;
+  white-space: nowrap;
+}
+
+.title small {
+  font-size: 12px;
+  opacity: .85;
+}
+
+.window-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 20px;
+}
+
+.window-actions span {
+  cursor: default;
+  opacity: .95;
+}
+
+.menu {
+  height: 46px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 18px;
+  background: var(--surface-strong);
+  border-bottom: 1px solid var(--line);
+  transition: background .45s ease, border-color .45s ease;
+}
+
+.menu-item {
+  border: 0;
+  background: transparent;
+  padding: 10px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.menu-item:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* ========== WORKSPACE ========== */
+.workspace {
+  min-height: 0;
+  flex: 1;
+  display: flex;
+}
+
+.modules {
+  width: 126px;
+  flex: none;
+  overflow: auto;
+  background: var(--sidebar);
+  border-right: 1px solid var(--line);
+  transition: background .45s ease, border-color .45s ease;
+}
+
+.module {
+  width: 100%;
+  height: 108px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.module:hover,
+.module.active {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent-soft) 65%, transparent);
+}
+
+.module.active {
+  box-shadow: inset 4px 0 0 var(--accent);
+}
+
+.module.custom {
+  color: #f06a39;
+}
+
+.module .icon {
+  font-size: 31px;
+  line-height: 1;
+}
+
+.module span {
+  font-size: 14px;
+}
+
+.tree {
+  width: 292px;
+  flex: none;
+  overflow: auto;
+  padding: 8px;
+  background: var(--sidebar);
+  border-right: 1px solid var(--line);
+  transition: background .45s ease, border-color .45s ease;
+}
+
+.tree-title {
+  padding: 10px 10px 12px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 1.4px;
+}
+
+.tree-row {
+  width: 100%;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 9px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tree-row.section {
+  cursor: default;
+  font-size: 13px;
+}
+
+.tree-row.folder-row {
+  font-size: 14px;
+  margin-top: 2px;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.tree-row.folder-row:hover {
+  background: color-mix(in srgb, var(--accent-soft) 60%, transparent);
+}
+
+.folder-arrow {
+  width: 12px;
+  color: var(--accent);
+  font-size: 13px;
+  transition: transform .18s ease;
+}
+
+.folder-row.open .folder-arrow {
+  transform: rotate(90deg);
+}
+
+.folder-icon {
+  color: #f1ad17;
+  font-size: 15px;
+}
+
+.folder-children {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height .24s ease, opacity .18s ease;
+}
+
+.folder-children.open {
+  max-height: 180px;
+  opacity: 1;
+}
+
+.folder-children .book-row {
+  padding-left: 32px;
+}
+
+.book-icon {
+  color: #f1ad17;
+  font-size: 13px;
+}
+
+.tree-row.book-row {
+  font-size: 14px;
+}
+
+.tree-row.book-row:hover {
+  background: color-mix(in srgb, var(--accent-soft) 60%, transparent);
+}
+
+.tree-row.selected {
+  color: var(--accent);
+  font-weight: 700;
+  background: color-mix(in srgb, var(--accent-soft) 82%, transparent);
+}
+
+.folder {
+  color: #f1ad17;
+  font-size: 14px;
+}
+
+.recent {
+  color: #ff6e39;
+}
+
+.main {
+  min-width: 0;
+  flex: 1;
+  overflow: auto;
+  padding: 18px;
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  transition: background .45s ease;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.toolbar-spacer {
+  flex: 1;
+}
+
+.member {
+  border: 1px solid var(--line);
+  background: var(--surface-strong);
+  color: var(--text);
+  border-radius: 7px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+.search-wrap {
+  width: 250px;
+  position: relative;
+}
+
+.search-wrap > span {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+}
+
+.search {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 9px 12px 9px 32px;
+  outline: none;
+  background: var(--surface-strong);
+  color: var(--text);
+}
+
+.search:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 15%, transparent);
+}
+
+
+/* Reader-only mode: hide the book information box and leave only the PDF area. */
+.book-panel {
+  display: none !important;
+}
+
+/* ========== MAIN HERO ========== */
+.hero {
+  min-height: calc(100% - 46px);
+  padding: 25px 28px 28px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+  transition: background .45s ease, border-color .45s ease;
+}
+
+.hero-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  margin: 0;
+  color: var(--accent);
+  font-size: clamp(30px, 3vw, 43px);
+  line-height: 1;
+  letter-spacing: 1px;
+  font-weight: 850;
+}
+
+.hero p {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.theme-badge {
+  flex: none;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-strong);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.content-layout {
+  height: calc(100vh - 235px);
+  min-height: 520px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.book-panel,
+.reader-panel {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  overflow: hidden;
+  box-shadow: 0 5px 16px rgba(0,0,0,.05);
+}
+
+.book-panel {
+  padding: 18px;
+  display: grid;
+  grid-template-rows: minmax(250px, 1fr) auto;
+  gap: 18px;
+}
+
+.book-cover {
+  min-height: 280px;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 75% 15%, color-mix(in srgb, var(--visual-2) 65%, transparent), transparent 28%),
+    linear-gradient(145deg, var(--visual-1), color-mix(in srgb, var(--visual-1) 70%, #000), var(--visual-3));
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+  transition: .45s ease;
+}
+
+.cover-glow {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--visual-2) 72%, transparent), transparent 67%);
+  filter: blur(5px);
+  opacity: .6;
+}
+
+.cover-symbol {
+  position: relative;
+  z-index: 2;
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.38);
+  color: white;
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: 4px;
+  background: rgba(0,0,0,.18);
+  backdrop-filter: blur(5px);
+  box-shadow: 0 15px 40px rgba(0,0,0,.2);
+}
+
+.book-cover > span {
+  position: absolute;
+  left: 18px;
+  bottom: 17px;
+  z-index: 3;
+  color: white;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.book-info .eyebrow {
+  display: inline-block;
+  margin-bottom: 5px;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+.book-info h2 {
+  margin: 0;
+  font-size: 26px;
+}
+
+.book-info > p {
+  margin: 4px 0 14px;
+  color: var(--muted);
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.info-grid > div {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--surface-strong) 82%, transparent);
+}
+
+.info-grid small {
+  display: block;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.info-grid strong {
+  display: block;
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  gap: 9px;
+}
+
+.actions button {
+  flex: 1;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.primary {
+  border: 0;
+  color: white;
+  background: linear-gradient(110deg, var(--accent), var(--accent-2));
+}
+
+.secondary {
+  border: 1px solid var(--line);
+  color: var(--text);
+  background: var(--surface-strong);
+}
+
+.tip {
+  font-size: 12px !important;
+  line-height: 1.45;
+  color: var(--muted) !important;
+}
+
+.reader-panel {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+}
+
+.reader-head {
+  height: 54px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0 14px 0 18px;
+  background: linear-gradient(100deg, var(--accent), var(--accent-2));
+  color: #fff;
+}
+
+.reader-head strong {
+  display: block;
+}
+
+.reader-head span {
+  display: block;
+  margin-top: 2px;
+  opacity: .82;
+  font-size: 11px;
+}
+
+.reader-actions {
+  display: flex;
+  gap: 7px;
+}
+
+.reader-actions button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 7px;
+  background: rgba(255,255,255,.12);
+  color: white;
+  cursor: pointer;
+}
+
+.reader-placeholder {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  text-align: center;
+  color: var(--muted);
+  background:
+    linear-gradient(135deg, transparent 49%, color-mix(in srgb, var(--accent) 5%, transparent) 50%, transparent 51%),
+    var(--surface-strong);
+  background-size: 28px 28px;
+}
+
+.placeholder-icon {
+  width: 82px;
+  height: 100px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 16px;
+  border: 2px solid var(--accent);
+  border-radius: 9px;
+  color: var(--accent);
+  font-weight: 900;
+  font-size: 23px;
+  position: relative;
+}
+
+.placeholder-icon::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  border-top: 22px solid var(--accent);
+  border-left: 22px solid transparent;
+}
+
+.reader-placeholder h3 {
+  margin: 0;
+  color: var(--text);
+}
+
+.reader-placeholder p {
+  max-width: 390px;
+  margin: 7px 0 0;
+  font-size: 14px;
+}
+
+.pdf-viewer {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: none;
+  border: 0;
+  background: #fff;
+}
+
+.reader-panel.reading .reader-placeholder {
+  display: none;
+}
+
+.reader-panel.reading .pdf-viewer {
+  display: block;
+}
+
+.reader-panel.fullscreen-reader {
+  position: fixed;
+  inset: 12px;
+  z-index: 1000;
+  border-radius: 12px;
+  box-shadow: 0 20px 80px rgba(0,0,0,.45);
+}
+
+/* ========== STATUS / TOAST ========== */
+.status {
+  position: fixed;
+  z-index: 1500;
+  right: 18px;
+  bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 7px 13px;
+  background: var(--surface-strong);
+  color: var(--muted);
+  font-size: 12px;
+  box-shadow: 0 3px 12px rgba(0,0,0,.08);
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+.toast {
+  position: fixed;
+  z-index: 3000;
+  top: 76px;
+  right: 20px;
+  display: none;
+  max-width: 360px;
+  padding: 11px 15px;
+  border-radius: 7px;
+  background: #111827;
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+
+/* ========== RESPONSIVO ========== */
+@media (max-width: 1180px) {
+  .tree {
+    width: 240px;
+  }
+
+  .modules {
+    width: 92px;
+  }
+
+  .content-layout {
+    grid-template-columns: 330px 1fr;
+  }
+
+  .module span {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 900px) {
+  body {
+    overflow: auto;
+  }
+
+  .app {
+    min-height: 100vh;
+    height: auto;
+  }
+
+  .workspace {
+    min-height: 820px;
+  }
+
+  .modules {
+    display: none;
+  }
+
+  .tree {
+    width: 210px;
+  }
+
+  .content-layout {
+    height: auto;
+    grid-template-columns: 1fr;
+  }
+
+  .reader-panel {
+    min-height: 650px;
+  }
+
+  .window-actions {
+    display: none;
+  }
+
+  .menu-item:nth-of-type(n+4) {
+    display: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .tree {
+    display: none;
+  }
+
+  .menu {
+    gap: 2px;
+  }
+
+  .menu-item {
+    padding: 8px;
+    font-size: 12px;
+  }
+
+  .library-button::after {
+    content: "Abrir";
+    font-size: 12px;
+  }
+
+  .title {
+    font-size: 14px;
+  }
+
+  .hero {
+    padding: 18px;
+  }
+
+  .hero-heading {
+    flex-direction: column;
+  }
+
+  .search-wrap {
+    width: 180px;
+  }
+
+  .book-panel {
+    grid-template-rows: 300px auto;
+  }
+}
+
+
+
+
+/* =============================
+   EDITOR DE CORES PERSONALIZADO
+   ============================= */
+.color-editor {
+  min-width: 470px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-strong);
+  box-shadow: 0 2px 8px rgba(0,0,0,.04);
+}
+
+.color-editor-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.reset-colors {
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.reset-colors:hover {
+  transform: rotate(-10deg);
+}
+
+.color-slots {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+  flex: 1;
+}
+
+.color-slot {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 4px 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
+  cursor: pointer;
+}
+
+.color-slot span {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.color-slot input[type="color"] {
+  width: 30px;
+  height: 24px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.color-slot input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 1px;
+}
+
+.color-slot input[type="color"]::-webkit-color-swatch {
+  border: 1px solid rgba(0,0,0,.15);
+  border-radius: 5px;
+}
+
+/* Quando o usuário mexe nas cores, estas variáveis assumem o controle:
+   Cor 1 -> destaque principal / cabeçalhos / seleção
+   Cor 2 -> gradientes / barra superior / botões
+   Cor 3 -> áreas suaves / hover / fundos secundários
+   Cor 4 -> superfícies principais / painéis */
+body.custom-colors {
+  --accent: var(--user-color-1);
+  --accent-2: var(--user-color-2);
+  --accent-soft: var(--user-color-3);
+  --surface-strong: var(--user-color-4);
+
+  --titlebar-1: var(--user-color-1);
+  --titlebar-2: var(--user-color-2);
+
+  --visual-1: var(--user-color-2);
+  --visual-2: var(--user-color-1);
+  --visual-3: var(--user-color-3);
+}
+
+/* Usa simultaneamente as 4 cores em vários pontos do layout */
+body.custom-colors .titlebar,
+body.custom-colors .reader-head {
+  background:
+    linear-gradient(
+      110deg,
+      var(--user-color-1) 0%,
+      var(--user-color-2) 48%,
+      var(--user-color-3) 100%
+    );
+}
+
+body.custom-colors .main {
+  background:
+    radial-gradient(circle at 20% 20%, color-mix(in srgb, var(--user-color-3) 38%, transparent), transparent 32%),
+    linear-gradient(135deg,
+      color-mix(in srgb, var(--user-color-4) 78%, #ffffff) 0%,
+      color-mix(in srgb, var(--user-color-3) 48%, var(--user-color-4)) 100%
+    );
+}
+
+body.custom-colors .hero {
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--user-color-4) 92%, transparent),
+      color-mix(in srgb, var(--user-color-3) 24%, var(--user-color-4))
+    );
+}
+
+body.custom-colors .tree-row.selected {
+  background:
+    linear-gradient(90deg,
+      color-mix(in srgb, var(--user-color-3) 72%, transparent),
+      color-mix(in srgb, var(--user-color-4) 78%, transparent)
+    );
+  box-shadow: inset 4px 0 0 var(--user-color-1);
+}
+
+body.custom-colors .member,
+body.custom-colors .search,
+body.custom-colors .color-editor {
+  background:
+    linear-gradient(135deg,
+      var(--user-color-4),
+      color-mix(in srgb, var(--user-color-3) 28%, var(--user-color-4))
+    );
+}
+
+body.custom-colors .theme-badge {
+  border-color: color-mix(in srgb, var(--user-color-1) 30%, var(--line));
+  color: var(--user-color-1);
+  background: color-mix(in srgb, var(--user-color-4) 88%, var(--user-color-3));
+}
+
+@media (max-width: 1400px) {
+  .color-editor {
+    min-width: 390px;
+  }
+
+  .color-editor-title > span {
+    display: none;
+  }
+}
+
+@media (max-width: 1150px) {
+  .color-editor {
+    min-width: 270px;
+  }
+
+  .color-slot span {
+    display: none;
+  }
+}
+
+@media (max-width: 880px) {
+  .color-editor {
+    display: none;
+  }
+}
+
+
+/* =========================================================
+   CORREÇÃO DO EDITOR DE CORES
+   As quatro cores agora controlam áreas diferentes de verdade.
+   ========================================================= */
+
+.color-editor-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.save-colors {
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 7px;
+  color: #fff;
+  background: linear-gradient(110deg, var(--accent), var(--accent-2));
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.save-colors:hover {
+  filter: brightness(1.06);
+}
+
+.save-colors.saved {
+  transform: scale(.97);
+}
+
+/* Cores personalizadas:
+   1 = cor principal
+   2 = cor secundária
+   3 = fundo geral
+   4 = superfícies/painéis
+*/
+body.custom-colors {
+  --accent: var(--user-color-1) !important;
+  --accent-2: var(--user-color-2) !important;
+  --accent-soft: color-mix(in srgb, var(--user-color-1) 18%, var(--user-color-4)) !important;
+
+  --bg: var(--user-color-3) !important;
+  --surface: color-mix(in srgb, var(--user-color-4) 94%, transparent) !important;
+  --surface-strong: var(--user-color-4) !important;
+  --panel: var(--user-color-4) !important;
+  --sidebar: color-mix(in srgb, var(--user-color-4) 92%, var(--user-color-3)) !important;
+
+  --titlebar-1: var(--user-color-1) !important;
+  --titlebar-2: var(--user-color-2) !important;
+
+  --visual-1: var(--user-color-2) !important;
+  --visual-2: var(--user-color-1) !important;
+  --visual-3: var(--user-color-3) !important;
+
+  background: var(--user-color-3) !important;
+}
+
+body.custom-colors::before,
+body.custom-colors::after {
+  opacity: 0 !important;
+}
+
+body.custom-colors .titlebar {
+  background: linear-gradient(
+    110deg,
+    var(--user-color-1) 0%,
+    var(--user-color-2) 100%
+  ) !important;
+}
+
+body.custom-colors .menu {
+  background: color-mix(in srgb, var(--user-color-4) 90%, var(--user-color-3)) !important;
+}
+
+body.custom-colors .modules,
+body.custom-colors .tree {
+  background: color-mix(in srgb, var(--user-color-4) 88%, var(--user-color-3)) !important;
+}
+
+body.custom-colors .main {
+  background:
+    radial-gradient(
+      circle at 78% 14%,
+      color-mix(in srgb, var(--user-color-1) 20%, transparent),
+      transparent 35%
+    ),
+    linear-gradient(
+      135deg,
+      var(--user-color-3),
+      color-mix(in srgb, var(--user-color-2) 18%, var(--user-color-3))
+    ) !important;
+}
+
+body.custom-colors .hero {
+  background:
+    linear-gradient(
+      135deg,
+      var(--user-color-4) 0%,
+      color-mix(in srgb, var(--user-color-3) 32%, var(--user-color-4)) 100%
+    ) !important;
+  border-color: color-mix(in srgb, var(--user-color-1) 25%, transparent) !important;
+}
+
+body.custom-colors .reader-panel,
+body.custom-colors .member,
+body.custom-colors .search,
+body.custom-colors .color-editor,
+body.custom-colors .theme-badge {
+  background: var(--user-color-4) !important;
+}
+
+body.custom-colors .reader-head {
+  background: linear-gradient(
+    100deg,
+    var(--user-color-1),
+    var(--user-color-2)
+  ) !important;
+}
+
+body.custom-colors .tree-row.selected,
+body.custom-colors .module.active {
+  background: color-mix(in srgb, var(--user-color-1) 18%, var(--user-color-4)) !important;
+}
+
+body.custom-colors .tree-row.selected {
+  box-shadow: inset 4px 0 0 var(--user-color-1) !important;
+}
+
+body.custom-colors .folder-row:hover,
+body.custom-colors .book-row:hover,
+body.custom-colors .module:hover {
+  background: color-mix(in srgb, var(--user-color-2) 16%, var(--user-color-4)) !important;
+}
+
+body.custom-colors .hero h1,
+body.custom-colors .theme-badge,
+body.custom-colors .tree-row.selected,
+body.custom-colors .module.active {
+  color: var(--user-color-1) !important;
+}
+
+body.custom-colors .save-colors {
+  background: linear-gradient(110deg, var(--user-color-1), var(--user-color-2)) !important;
+}
+
+
+/* =========================================================
+   LEITOR PRÓPRIO EM CANVAS (PDF.js)
+   ========================================================= */
+
+.pdf-viewer {
+  display: none !important;
+}
+
+.canvas-reader {
+  flex: 1;
+  min-height: 0;
+  display: none;
+  flex-direction: column;
+  background: #222629;
+  overflow: hidden;
+}
+
+.reader-panel.reading .canvas-reader {
+  display: flex;
+}
+
+.reader-panel.reading .reader-placeholder {
+  display: none !important;
+}
+
+.canvas-toolbar {
+  height: 42px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-bottom: 1px solid rgba(255,255,255,.10);
+  background: #2b2f32;
+  color: #fff;
+}
+
+.canvas-toolbar button {
+  min-width: 38px;
+  height: 30px;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 7px;
+  background: rgba(255,255,255,.08);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.canvas-toolbar button:hover:not(:disabled) {
+  background: rgba(255,255,255,.16);
+}
+
+.canvas-toolbar button:disabled {
+  opacity: .35;
+  cursor: default;
+}
+
+#pageIndicator {
+  min-width: 115px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.canvas-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 18px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255,255,255,.035), transparent 40%),
+    #222629;
+
+  /* reduz ações acidentais de seleção/arraste */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#pdfCanvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  background: #fff;
+  box-shadow: 0 8px 28px rgba(0,0,0,.35);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+}
+
+.pdf-loading {
+  position: absolute;
+  top: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: none;
+  padding: 8px 12px;
+  border-radius: 20px;
+  background: rgba(15,18,20,.88);
+  color: white;
+  font-size: 12px;
+  z-index: 10;
+}
+
+.canvas-reader.loading .pdf-loading {
+  display: block;
+}
+
+/* A área do livro não recebe menu contextual do navegador. */
+.canvas-reader,
+.canvas-stage,
+#pdfCanvas {
+  -webkit-touch-callout: none;
+}
+
+/* Tema personalizado também alcança os controles do novo leitor. */
+body.custom-colors .canvas-toolbar {
+  background: linear-gradient(
+    100deg,
+    color-mix(in srgb, var(--user-color-2) 75%, #111),
+    color-mix(in srgb, var(--user-color-1) 55%, #111)
+  ) !important;
+}
+
+
+/* =========================================================
+   LEITOR PDF — ROLAGEM CONTÍNUA
+   Todas as páginas pertencem ao mesmo fluxo vertical.
+   As páginas são renderizadas sob demanda para não travar
+   livros grandes com centenas de páginas.
+   ========================================================= */
+
+.canvas-toolbar {
+  justify-content: center !important;
+  gap: 18px !important;
+}
+
+.scroll-mode {
+  font-size: 12px;
+  font-weight: 800;
+  opacity: .85;
+}
+
+.canvas-stage {
+  display: block !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  padding: 18px 22px 70px !important;
+  scroll-behavior: smooth;
+}
+
+.pdf-pages {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.pdf-page-shell {
+  width: min(100%, 1050px);
+  min-height: 720px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: rgba(255,255,255,.035);
+  border-radius: 3px;
+}
+
+.pdf-page-shell::before {
+  content: "Página " attr(data-page);
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  z-index: 1;
+  color: rgba(255,255,255,.42);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.pdf-page-shell.rendered::before {
+  display: none;
+}
+
+.pdf-page-canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  background: #fff;
+  box-shadow: 0 8px 28px rgba(0,0,0,.34);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+}
+
+.pdf-page-placeholder {
+  width: 100%;
+  min-height: 720px;
+  display: grid;
+  place-items: center;
+  color: rgba(255,255,255,.38);
+  font-size: 12px;
+}
+
+.pdf-page-shell.rendering .pdf-page-placeholder::after {
+  content: "Carregando página...";
+}
+
+.pdf-page-shell:not(.rendering) .pdf-page-placeholder::after {
+  content: "Role para carregar";
+}
+
+.pdf-page-shell.rendered .pdf-page-placeholder {
+  display: none;
+}
+
+body.custom-colors .canvas-toolbar {
+  background: linear-gradient(
+    100deg,
+    color-mix(in srgb, var(--user-color-2) 75%, #111),
+    color-mix(in srgb, var(--user-color-1) 55%, #111)
+  ) !important;
+}
+
+
+/* =========================================================
+   MODO FINAL: ROLAGEM INFINITA / SEM BOTÕES DE PÁGINA
+   ========================================================= */
+
+/* Segurança contra versões antigas em cache: se algum botão antigo
+   de página ainda for criado, ele não será exibido. */
+#prevPage,
+#nextPage,
+.canvas-toolbar button,
+.canvas-toolbar {
+  display: none !important;
+}
+
+.canvas-reader {
+  position: relative;
+}
+
+.scroll-page-indicator {
+  position: absolute;
+  top: 10px;
+  right: 18px;
+  z-index: 25;
+  pointer-events: none;
+  padding: 7px 11px;
+  border-radius: 999px;
+  background: rgba(18, 22, 25, .82);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  box-shadow: 0 3px 14px rgba(0,0,0,.22);
+  backdrop-filter: blur(5px);
+}
+
+.canvas-stage {
+  height: 100% !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  scroll-behavior: auto !important;
+  padding-top: 18px !important;
+}
+
+.pdf-pages {
+  min-height: 100%;
+}
+
+.pdf-page-shell {
+  flex: 0 0 auto;
+  margin: 0 auto;
+}
+
+/* O usuário navega somente rolando. */
+.canvas-stage {
+  overscroll-behavior: contain;
+}
