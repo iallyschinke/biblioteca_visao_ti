@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Visão TI Biblioteca Digital</title>
-  <link rel="stylesheet" href="style.css?v=scroll-infinito-2">
+  <link rel="stylesheet" href="style.css?v=zoom-corrigido-2">
 </head>
 <body class="theme-home">
   <div class="app">
@@ -186,6 +186,11 @@
                 </div>
 
                 <div class="reader-actions">
+                  <div class="zoom-controls" aria-label="Controle de zoom do PDF">
+                    <button id="zoomOut" type="button" title="Diminuir zoom">−</button>
+                    <button id="zoomValue" type="button" title="Voltar para 100%">100%</button>
+                    <button id="zoomIn" type="button" title="Aumentar zoom">+</button>
+                  </div>
                   <button id="reloadPdf" title="Recarregar PDF">↻</button>
                   <button id="fullscreenReader" title="Expandir leitor">⛶</button>
                 </div>
@@ -217,6 +222,6 @@
 
   <div class="toast" id="toast"></div>
 
-  <script type="module" src="script.js?v=scroll-infinito-2"></script>
+  <script type="module" src="script.js?v=zoom-corrigido-2"></script>
 </body>
 </html>

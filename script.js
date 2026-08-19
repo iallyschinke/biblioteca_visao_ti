@@ -65,6 +65,9 @@ const canvasStage = document.getElementById("canvasStage");
 const pdfPages = document.getElementById("pdfPages");
 const pdfLoading = document.getElementById("pdfLoading");
 const pageIndicator = document.getElementById("pageIndicator");
+const zoomOutButton = document.getElementById("zoomOut");
+const zoomInButton = document.getElementById("zoomIn");
+const zoomValueButton = document.getElementById("zoomValue");
 const search = document.getElementById("search");
 const toast = document.getElementById("toast");
 
@@ -77,6 +80,12 @@ let pageObserver = null;
 let pagePositionObserver = null;
 let renderGeneration = 0;
 const activeRenderTasks = new Map();
+
+const MIN_ZOOM = 0.5;
+const MAX_ZOOM = 3;
+const ZOOM_STEP = 0.25;
+let pdfZoom = 1;
+
 let toastTimer;
 
 function notify(message) {
@@ -99,6 +108,8 @@ function selectBook(key, autoOpen = true) {
   if (!book) return;
 
   currentBookKey = key;
+  pdfZoom = 1;
+  updateZoomControls();
 
   rows.forEach(row => {
     row.classList.toggle("selected", row.dataset.book === key);
@@ -274,7 +285,8 @@ async function renderPageIntoShell(pageNumber, generation = renderGeneration) {
       Math.min(canvasStage.clientWidth - 60, 1050)
     );
 
-    const scale = Math.min(2.15, availableWidth / baseViewport.width);
+    const fitScale = Math.min(2.15, availableWidth / baseViewport.width);
+    const scale = fitScale * pdfZoom;
     const viewport = page.getViewport({ scale });
 
     const canvas = document.createElement("canvas");
@@ -308,6 +320,7 @@ async function renderPageIntoShell(pageNumber, generation = renderGeneration) {
 
     shell.appendChild(canvas);
     shell.style.minHeight = `${Math.floor(viewport.height)}px`;
+    shell.style.width = `${Math.floor(viewport.width)}px`;
     shell.classList.remove("rendering");
     shell.classList.add("rendered");
 
@@ -322,6 +335,99 @@ async function renderPageIntoShell(pageNumber, generation = renderGeneration) {
       console.error(`Erro ao renderizar página ${pageNumber}:`, error);
     }
   }
+}
+
+
+function updateZoomControls() {
+  const percent = Math.round(pdfZoom * 100);
+  zoomValueButton.textContent = `${percent}%`;
+
+  zoomOutButton.disabled = pdfZoom <= MIN_ZOOM;
+  zoomInButton.disabled = pdfZoom >= MAX_ZOOM;
+
+  pdfPages.classList.toggle("zoomed", pdfZoom > 1);
+}
+
+async function setPdfZoom(nextZoom) {
+  const clamped = Math.min(
+    MAX_ZOOM,
+    Math.max(MIN_ZOOM, Math.round(nextZoom * 100) / 100)
+  );
+
+  if (clamped === pdfZoom) {
+    updateZoomControls();
+    return;
+  }
+
+  // Guarda a página atual para manter a leitura no mesmo ponto.
+  const pageBeforeZoom = currentPageNumber;
+
+  pdfZoom = clamped;
+  updateZoomControls();
+
+  if (!pdfDocument || !pdfLoaded) {
+    return;
+  }
+
+  // Cancela renderizações em andamento.
+  activeRenderTasks.forEach(task => {
+    try {
+      task.cancel();
+    } catch (_) {}
+  });
+  activeRenderTasks.clear();
+
+  // Limpa apenas os canvases já renderizados.
+  const shells = [...pdfPages.querySelectorAll(".pdf-page-shell")];
+
+  shells.forEach(shell => {
+    const canvas = shell.querySelector("canvas");
+    if (canvas) canvas.remove();
+
+    shell.classList.remove("rendered", "rendering");
+    shell.style.minHeight = "";
+    shell.style.width = "";
+  });
+
+  setupLazyPageRendering();
+
+  // Renderiza primeiro a página atual e as vizinhas.
+  const pagesToRender = [
+    pageBeforeZoom - 1,
+    pageBeforeZoom,
+    pageBeforeZoom + 1
+  ].filter(
+    pageNumber =>
+      pageNumber >= 1 && pageNumber <= pdfDocument.numPages
+  );
+
+  for (const pageNumber of pagesToRender) {
+    await renderPageIntoShell(pageNumber, renderGeneration);
+  }
+
+  requestAnimationFrame(() => {
+    const currentShell = pdfPages.querySelector(
+      `.pdf-page-shell[data-page="${pageBeforeZoom}"]`
+    );
+
+    if (currentShell) {
+      // Mantém a mesma página visível após alterar o zoom.
+      canvasStage.scrollTop = Math.max(
+        0,
+        currentShell.offsetTop - 18
+      );
+    }
+
+    // Em zoom acima de 100%, começa mostrando o centro da página.
+    // O usuário ainda pode rolar horizontalmente para qualquer lado.
+    const maxHorizontal =
+      Math.max(0, canvasStage.scrollWidth - canvasStage.clientWidth);
+
+    canvasStage.scrollLeft =
+      pdfZoom > 1 ? Math.round(maxHorizontal / 2) : 0;
+  });
+
+  notify(`Zoom do PDF: ${Math.round(pdfZoom * 100)}%`);
 }
 
 async function reloadVisiblePages() {
@@ -403,6 +509,19 @@ rows.forEach(row => {
 });
 
 document.getElementById("readButton").addEventListener("click", openPdf);
+
+zoomOutButton.addEventListener("click", () => {
+  setPdfZoom(pdfZoom - ZOOM_STEP);
+});
+
+zoomInButton.addEventListener("click", () => {
+  setPdfZoom(pdfZoom + ZOOM_STEP);
+});
+
+zoomValueButton.addEventListener("click", () => {
+  setPdfZoom(1);
+});
+
 document.getElementById("reloadPdf").addEventListener("click", async () => {
   await reloadVisiblePages();
   notify("Páginas visíveis recarregadas");
@@ -724,6 +843,8 @@ Object.values(colorInputs).forEach(input => {
 
 saveColorsButton.addEventListener("click", saveCurrentColors);
 resetColorsButton.addEventListener("click", resetCustomColors);
+
+updateZoomControls();
 
 // Estado inicial
 selectBook("duna", false);

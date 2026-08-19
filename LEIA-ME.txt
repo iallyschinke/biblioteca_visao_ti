@@ -85,3 +85,23 @@ ROLAGEM CONTÍNUA:
 - Foi usado carregamento sob demanda para livros grandes não travarem o navegador.
 - O indicador de página continua atualizando automaticamente durante a rolagem.
 - As proteções de clique direito e atalhos continuam ativas.
+
+
+ZOOM DO LEITOR:
+- Adicionados botões −, percentual e + no cabeçalho do leitor.
+- Zoom mínimo: 50%.
+- Zoom máximo: 300%.
+- Alteração em passos de 25%.
+- Clicar no percentual retorna para 100%.
+- Em zoom acima de 100%, a área do leitor permite rolagem horizontal.
+- As páginas são renderizadas novamente pelo PDF.js para preservar qualidade.
+- Lazy loading e rolagem contínua foram mantidos.
+
+
+CORREÇÃO DO ZOOM:
+- Corrigido o deslocamento lateral exagerado em 200%–300%.
+- A largura de cada página agora acompanha corretamente o canvas renderizado.
+- Acima de 100%, o leitor posiciona a visualização no centro da página.
+- A rolagem horizontal continua disponível para acessar esquerda e direita.
+- Ao trocar o zoom, o leitor tenta manter a mesma página visível.
+- Em 50%–100%, a página permanece centralizada.

@@ -1612,3 +1612,126 @@ body.custom-colors .canvas-toolbar {
 .canvas-stage {
   overscroll-behavior: contain;
 }
+
+
+/* =========================================================
+   CONTROLE DE ZOOM DO LEITOR PDF — 50% a 300%
+   ========================================================= */
+
+.reader-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.zoom-controls {
+  display: flex;
+  align-items: center;
+  height: 34px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.26);
+  border-radius: 7px;
+  background: rgba(255,255,255,.10);
+}
+
+.zoom-controls button {
+  height: 32px;
+  min-width: 34px;
+  padding: 0 9px;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.zoom-controls button + button {
+  border-left: 1px solid rgba(255,255,255,.18) !important;
+}
+
+.zoom-controls button:hover:not(:disabled) {
+  background: rgba(255,255,255,.13) !important;
+}
+
+.zoom-controls button:disabled {
+  opacity: .34;
+  cursor: default;
+}
+
+#zoomValue {
+  min-width: 58px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.canvas-stage {
+  overflow-x: auto !important;
+}
+
+.pdf-pages.zoomed {
+  width: max-content;
+  min-width: 100%;
+}
+
+.pdf-page-shell {
+  max-width: none !important;
+}
+
+body.custom-colors .zoom-controls {
+  background: color-mix(in srgb, var(--user-color-2) 40%, rgba(0,0,0,.18)) !important;
+  border-color: color-mix(in srgb, var(--user-color-1) 45%, rgba(255,255,255,.25)) !important;
+}
+
+
+/* =========================================================
+   CORREÇÃO DO ZOOM — CENTRALIZAÇÃO E ROLAGEM HORIZONTAL
+   ========================================================= */
+
+/* O stage continua sendo a área rolável. */
+.canvas-stage {
+  overflow-x: auto !important;
+  overflow-y: auto !important;
+  position: relative;
+}
+
+/* Em vez de o canvas "estourar" para fora de um shell estreito,
+   cada shell passa a crescer junto com a largura real da página. */
+.pdf-pages {
+  width: 100% !important;
+  min-width: 100% !important;
+  align-items: center !important;
+}
+
+.pdf-pages.zoomed {
+  width: max-content !important;
+  min-width: 100% !important;
+  align-items: flex-start !important;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.pdf-page-shell {
+  width: max-content !important;
+  min-width: 100% !important;
+  max-width: none !important;
+  margin: 0 auto !important;
+  justify-content: center !important;
+  overflow: visible !important;
+}
+
+.pdf-page-canvas {
+  flex: none !important;
+  max-width: none !important;
+}
+
+/* Em zoom alto, mantém a página inteira acessível pela barra horizontal,
+   sem "sumir" com o lado esquerdo. */
+.pdf-pages.zoomed .pdf-page-shell {
+  justify-content: flex-start !important;
+}
+
+/* Em 50%–100%, mantém o visual centralizado e limpo. */
+.pdf-pages:not(.zoomed) .pdf-page-shell {
+  justify-content: center !important;
+}
